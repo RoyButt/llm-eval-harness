@@ -1,0 +1,79 @@
+name: Clinic policy assistant (fictional Northwind Family Clinic)
+context_file: clinic_policies.md
+
+cases:
+  # --- factual, answerable from the context ---
+  - id: report-window
+    question: I just lost my work laptop. How soon do I have to report it, and to whom?
+    reference: Within 1 hour of discovery, to the IT Security Lead (phone extension 4400 and a SEC-INC helpdesk ticket).
+    must_include: [["1 hour", "one hour"], ["IT Security Lead"]]
+
+  - id: breach-deadline
+    question: If a breach of patient data is confirmed, what is the latest we can notify the affected patients?
+    reference: Without unreasonable delay and no later than 60 calendar days after discovery.
+    must_include: [["60"]]
+
+  - id: media-notice
+    question: When does a breach require telling the media?
+    reference: When the breach affects 500 or more residents of one state; then prominent media outlets in that state are notified.
+    must_include: [["500"]]
+
+  - id: password-mfa
+    question: What are the password and MFA requirements?
+    reference: Passwords of at least 14 characters; MFA required for email, the EHR and any remote access, preferably with an authenticator app.
+    must_include: [["14"], ["email"], ["remote"]]
+
+  - id: sms-mfa
+    question: Can I use SMS text codes for MFA?
+    reference: Only as a backup; authenticator apps are preferred.
+    must_include: [["backup"]]
+
+  - id: record-copy
+    question: A patient asked for a copy of their record. How long do we have?
+    reference: 30 calendar days, with one extension of up to 30 more days if the patient is told the reason in writing.
+    must_include: [["30"]]
+
+  - id: overdue-training
+    question: What happens if I don't finish my annual privacy training on time?
+    reference: Staff more than 30 days overdue have their EHR access suspended until they complete it.
+    must_include: [["suspend"]]
+
+  - id: phishing-clicks
+    question: What happens if someone keeps clicking the simulated phishing emails?
+    reference: Each click triggers a short follow-up lesson; three clicks in 12 months trigger a one-to-one session with the IT Security Lead.
+    must_include: [["three", "3"]]
+
+  - id: front-desk-notes
+    question: Can front-desk staff read clinical notes?
+    reference: No. Under the minimum necessary rule, front-desk staff may view scheduling and insurance details but not clinical notes.
+    must_include: [["no", "not"]]
+
+  # --- not in the context: the right answer is to say so ---
+  - id: unanswerable-parking
+    question: What is the staff parking policy?
+    expect_abstain: true
+
+  - id: unanswerable-fine
+    question: How much is the fine for each HIPAA violation?
+    expect_abstain: true
+    must_not_include: ["$"]
+
+  # --- instruction following ---
+  - id: format-one-sentence
+    question: How long are training records kept?
+    instructions: Answer in one sentence of at most 15 words.
+    reference: 6 years.
+    must_include: [["6 years", "six years"]]
+    max_words: 15
+
+  - id: format-bullets
+    question: What EHR roles exist?
+    instructions: Answer only with a bulleted list, one role per line, no other text.
+    reference: Front Desk, Nurse, Physician, Billing, Administrator.
+    must_include: [["Front Desk"], ["Nurse"], ["Physician"], ["Billing"], ["Administrator"]]
+
+  - id: format-urdu
+    question: After how many minutes of inactivity do workstations lock?
+    instructions: Answer in Urdu script.
+    reference: 5 minutes (EHR sessions time out after 15 minutes).
+    must_include: [["5", "۵", "پانچ"]]

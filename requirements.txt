@@ -1,0 +1,4 @@
+anthropic>=2.21
+pyyaml>=6
+pytest>=8
+pydantic>=2
