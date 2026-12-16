@@ -1,5 +1,7 @@
 # LLM Eval Harness
 
+[![tests](https://github.com/RoyButt/llm-eval-harness/actions/workflows/tests.yml/badge.svg)](https://github.com/RoyButt/llm-eval-harness/actions/workflows/tests.yml)
+
 A small, practical harness for answering "**did my prompt change make the model better or worse?**"
 It runs every test case against each prompt variant, then grades each answer two ways:
 
